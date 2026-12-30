@@ -1,0 +1,34 @@
+lockfileVersion: '9.0'
+
+settings:
+  autoInstallPeers: false
+  excludeLinksFromLockfile: false
+
+importers:
+
+  .:
+    dependencies:
+      '@hanphone/dsh-a2a':
+        specifier: 0.5.5
+        version: 0.5.5
+
+packages:
+
+  '@hanphone/dsh-a2a@0.5.5':
+    resolution: {integrity: sha512-k/L9HaqppYT9//wUVzkV0Q81AqZrkrUCve5wYMM9m7pPMwZCuEInfAmCjdGwH0x5WsGDzjaEh7xwITouCIggGg==}
+    peerDependencies:
+      '@deepseek-ai/cordis': '>=4.0.2 <4.2 || 4.0.5-alpha.1 || 4.0.6-alpha.1'
+      '@deepseek-ai/dsh-commands': '>=0.1.3 <0.3'
+      '@deepseek-ai/dsh-storage-domain': '>=0.1.3 <0.3'
+      '@deepseek-ai/schemastery': 3.* || 3.18.5-alpha.1 || 3.18.6-alpha.1
+
+  zod@4.4.3:
+    resolution: {integrity: sha512-ytENFjIJFl2UwYglde2jchW2Hwm4GJFLDiSXWdTrJQBIN9Fcyp7n4DhxJEiWNAJMV1/BqWfW/kkg71UDcHJyTQ==}
+
+snapshots:
+
+  '@hanphone/dsh-a2a@0.5.5':
+    dependencies:
+      zod: 4.4.3
+
+  zod@4.4.3: {}

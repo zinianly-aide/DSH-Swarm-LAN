@@ -1,0 +1,19 @@
+ARG NODE_IMAGE=node:24-bookworm-slim
+FROM ${NODE_IMAGE}
+ARG NPM_REGISTRY
+WORKDIR /opt/dsh
+COPY runtime/package*.json ./
+RUN --mount=type=secret,id=npmrc,target=/run/secrets/npmrc \
+    test -n "$NPM_REGISTRY" && \
+    NPM_CONFIG_USERCONFIG=/run/secrets/npmrc npm ci --registry="$NPM_REGISTRY" --replace-registry-host=always --no-audit --no-fund
+ENV PATH=/opt/dsh/node_modules/.bin:$PATH DSH_HOME=/home/node/.dsh
+RUN mkdir -p /opt/dsh-template /home/node/.dsh && chown -R node:node /opt/dsh-template /home/node/.dsh
+COPY --chown=node:node runtime/profile/ /opt/dsh-template/profiles/web/
+USER node
+RUN --mount=type=secret,id=npmrc,target=/run/secrets/npmrc,uid=1000,gid=1000 \
+    cd /opt/dsh-template/profiles/web && \
+    NPM_CONFIG_USERCONFIG=/run/secrets/npmrc pnpm install --frozen-lockfile --registry="$NPM_REGISTRY" && \
+    DSH_HOME=/opt/dsh-template dsh --profile web --dump-config >/dev/null
+COPY --chown=node:node docker/dsh-entrypoint.sh /opt/dsh/entrypoint.sh
+EXPOSE 3080
+ENTRYPOINT ["sh","/opt/dsh/entrypoint.sh"]

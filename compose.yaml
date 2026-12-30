@@ -1,0 +1,44 @@
+name: dsh-swarm-poc
+services:
+  router:
+    image: dsh-swarm-lan:0.2.0
+    build:
+      context: .
+      args:
+        NODE_IMAGE: ${NODE_IMAGE:-node:24-bookworm-slim}
+    environment:
+      ROUTER_TOKEN: ${ROUTER_TOKEN:?set ROUTER_TOKEN in .env}
+      DEV_TOKEN: ${DEV_TOKEN:?set DEV_TOKEN in .env}
+      REVIEW_TOKEN: ${REVIEW_TOKEN:?set REVIEW_TOKEN in .env}
+      AGENTS_FILE: /app/config/agents.mock.json
+      STATE_FILE: /app/data/runs.json
+      CONCURRENCY: 2
+    ports:
+      - "127.0.0.1:8780:8780"
+    volumes:
+      - router-data:/app/data
+    networks: [poc]
+    depends_on:
+      - mock-dev
+      - mock-review
+  mock-dev:
+    image: dsh-swarm-lan:0.2.0
+    command: ["node","src/mock.mjs"]
+    environment:
+      AGENT_NAME: developer
+      AGENT_TOKEN: ${DEV_TOKEN:?set DEV_TOKEN in .env}
+      PORT: 8791
+    networks: [poc]
+  mock-review:
+    image: dsh-swarm-lan:0.2.0
+    command: ["node","src/mock.mjs"]
+    environment:
+      AGENT_NAME: reviewer
+      AGENT_TOKEN: ${REVIEW_TOKEN:?set REVIEW_TOKEN in .env}
+      PORT: 8791
+    networks: [poc]
+networks:
+  poc:
+    internal: true
+volumes:
+  router-data:

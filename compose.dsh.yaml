@@ -1,0 +1,33 @@
+name: dsh-swarm-real
+services:
+  router:
+    image: dsh-swarm-lan:0.2.0
+    environment:
+      ROUTER_TOKEN: ${ROUTER_TOKEN:?set ROUTER_TOKEN in .env}
+      DEV_TOKEN: ${DEV_TOKEN:?set DEV_TOKEN in .env}
+      REVIEW_TOKEN: ${REVIEW_TOKEN:?set REVIEW_TOKEN in .env}
+      AGENTS_FILE: /app/config/agents.local.json
+      STATE_FILE: /app/data/runs.json
+      TASK_TIMEOUT_MS: ${TASK_TIMEOUT_MS:-120000}
+    ports: ["127.0.0.1:8780:8780"]
+    volumes:
+      - ./config/agents.local.json:/app/config/agents.local.json:ro
+      - router-data:/app/data
+  dsh-dev:
+    image: dsh-a2a-lan:0.2.2-rc.3
+    ports: ["127.0.0.1:3081:3080"]
+    environment:
+      DSH_TRUSTED_HOST: 127.0.0.1:3081
+    volumes:
+      - dev-home:/home/node/.dsh
+  dsh-review:
+    image: dsh-a2a-lan:0.2.2-rc.3
+    ports: ["127.0.0.1:3082:3080"]
+    environment:
+      DSH_TRUSTED_HOST: 127.0.0.1:3082
+    volumes:
+      - review-home:/home/node/.dsh
+volumes:
+  router-data:
+  dev-home:
+  review-home:
