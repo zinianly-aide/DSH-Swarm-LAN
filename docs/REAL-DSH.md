@@ -9,12 +9,12 @@ The actual DSH Web hosts were validated on Mac with fixed versions and isolated 
 
 3. Read each container's startup URL in local logs. It contains the private DSH session login token; never paste logs to a public repo. Open using host 127.0.0.1:3081 (dev) or 127.0.0.1:3082 (review), preserving the token parameter. The containers use their own concrete IPv4 bind, since DSH 0.2.2-rc.3 rejects wildcard binds. Only the specified host authority is trusted.
 4. Configure a local model API in DSH Settings. Use an internal model host; make sure containers can reach it through your approved LAN network. Set restrictive presets with read-only or sandboxed tools; do not mount host secrets, credential directories, Docker socket or broad host filesystem.
-5. Settings -> A2A connections -> create an inbound endpoint per node, bind the reviewed preset and enable it with its matching unique DEV_TOKEN or REVIEW_TOKEN. Record the endpoint ID from the UI. For service-to-service routing set the endpoint in config/agents.local.json to http://dsh-dev:3080/a2a/<id> and http://dsh-review:3080/a2a/<id> (use actual IDs); do not use browser-published localhost URLs from a container.
+5. Settings -> A2A connections -> create an inbound endpoint per node, bind the reviewed preset and enable it with its matching unique DEV_TOKEN or REVIEW_TOKEN. Record the endpoint ID from the UI. For service-to-service routing set the endpoint in config/agents.local.json to http://dsh-dev:3080/a2a/<id> and http://dsh-review:3080/a2a/<id> (use actual IDs). Set each matching cardUrl to the same endpoint plus /agent-card.json; do not use browser-published localhost URLs from a container.
 6. Start the router:
 
        docker compose -f compose.dsh.yaml up -d --no-build --pull never router
 
-7. Use the same /runs API as the mock README. First test a text-only, read-only task. Verify each DSH UI shows a separate A2A task and corresponding result. If inbound authentication fails, check the configured token and A2A endpoint ID, not the DSH web login token. For multiple physical LAN machines, replace endpoints with the reviewed internal HTTPS addresses and enforce network ACLs. Do not expose the service to internet.
+7. Call POST /agents/probe with the Router token; verify GET /agents/status shows both nodes online. Then use the same /runs API or capability routing in API.md. First test a text-only, read-only task. Verify each DSH UI shows a separate A2A task and corresponding result. If inbound authentication fails, check the configured token and A2A endpoint ID, not the DSH web login token. For multiple physical LAN machines, replace endpoints with the reviewed internal HTTPS addresses and enforce network ACLs. Do not expose the service to internet.
 
 ## Acceptance gates
 
@@ -22,7 +22,7 @@ The actual DSH Web hosts were validated on Mac with fixed versions and isolated 
 - P1: Agent Card discovery, SendMessage / GetTask (real endpoint, local model only); two worker instances respond.
 - P2: bounded fan-out and partial failure; no cross-instance shared credentials.
 - P3: restart recovery, idempotent submission, timeout and auditing of remote tasks.
-- Later: explicit cancel, streaming subscriptions, role-aware task planner, shared board, persistent database, approval and real multi-machine smoke. No automatic recursive delegation or background privileged work in 0.2.0.
+- Later: explicit cancel, streaming subscriptions, role-aware task planner, shared board, persistent database, approval and real multi-machine smoke. No automatic recursive delegation or background privileged work in 0.3.0.
 
 ## Security and scope
 

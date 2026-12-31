@@ -2,11 +2,23 @@
   {
     "id": "dev",
     "endpoint": "http://mock-dev:8791/a2a/demo",
+    "cardUrl": "http://mock-dev:8791/a2a/demo/agent-card.json",
+    "capabilities": [
+      "architecture",
+      "coding"
+    ],
+    "maxConcurrency": 1,
     "tokenEnv": "DEV_TOKEN"
   },
   {
     "id": "review",
     "endpoint": "http://mock-review:8791/a2a/demo",
+    "cardUrl": "http://mock-review:8791/a2a/demo/agent-card.json",
+    "capabilities": [
+      "review",
+      "testing"
+    ],
+    "maxConcurrency": 1,
     "tokenEnv": "REVIEW_TOKEN"
   }
 ]

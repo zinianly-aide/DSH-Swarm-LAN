@@ -1,4 +1,5 @@
 import { randomUUID } from 'node:crypto';
+import { readResponseJSON } from './http.mjs';
 import { setTimeout as sleep } from 'node:timers/promises';
 
 const settled = new Set(['TASK_STATE_COMPLETED','TASK_STATE_FAILED','TASK_STATE_CANCELED','TASK_STATE_REJECTED','TASK_STATE_INPUT_REQUIRED','TASK_STATE_AUTH_REQUIRED']);
@@ -10,7 +11,7 @@ export async function rpc(agent, method, params, signal) {
     body:JSON.stringify({jsonrpc:'2.0',id,method,params})
   });
   if (!response.ok) throw new Error('A2A HTTP '+response.status);
-  const body = await response.json();
+  const body = await readResponseJSON(response);
   if (body.id !== id || body.jsonrpc !== '2.0') throw new Error('Invalid JSON-RPC response');
   if (body.error) throw new Error('A2A RPC '+body.error.code);
   if (!body.result) throw new Error('Missing A2A result');

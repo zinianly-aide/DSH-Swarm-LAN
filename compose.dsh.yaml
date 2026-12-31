@@ -1,7 +1,7 @@
 name: dsh-swarm-real
 services:
   router:
-    image: dsh-swarm-lan:0.2.0
+    image: dsh-swarm-lan:0.3.0
     environment:
       ROUTER_TOKEN: ${ROUTER_TOKEN:?set ROUTER_TOKEN in .env}
       DEV_TOKEN: ${DEV_TOKEN:?set DEV_TOKEN in .env}

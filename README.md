@@ -1,4 +1,4 @@
-# DSH-Swarm-LAN 0.2.0
+# DSH-Swarm-LAN 0.3.0
 
 Air-gap / 局域网多实例 DeepSeek Harness POC. 集中 Router + A2A 1.0 JSON-RPC + 有界蜂群 fan-out；不修改 Harness 核心，不调用公网模型。当前是 POC，不是生产级 Super-agent。
 
@@ -6,7 +6,7 @@ Air-gap / 局域网多实例 DeepSeek Harness POC. 集中 Router + A2A 1.0 JSON-
 
 | 组件 | 版本 |
 |---|---|
-| Router | 0.2.0 (zero npm dependencies) |
+| Router | 0.3.0 (zero npm dependencies) |
 | DeepSeek Harness | 0.2.2-rc.3 |
 | @hanphone/dsh-a2a | 0.5.5 |
 | pnpm | 10.32.1 |
@@ -40,7 +40,7 @@ Alternatively an authorized connected staging machine can build the two images, 
 
 Create .env from .env.example, set three distinct high-entropy ROUTER_TOKEN, DEV_TOKEN and REVIEW_TOKEN values and NODE_IMAGE. This file is gitignored. Mock needs ONLY the router image. Build:
 
-    docker build --build-arg NODE_IMAGE="$NODE_IMAGE" -t dsh-swarm-lan:0.2.0 .
+    docker build --build-arg NODE_IMAGE="$NODE_IMAGE" -t dsh-swarm-lan:0.3.0 .
     docker compose up -d --no-build --pull never
     docker compose ps
 
@@ -58,3 +58,12 @@ Same requestId with identical payload returns original run; use a new ID for a n
 ## 4. 真实 DSH 模式
 
 See [双实例真实部署 SOP](docs/REAL-DSH.md) for model, authentication, endpoint and acceptance gates.
+
+## 5. LAN Cluster and development roadmap
+
+- [Architecture](docs/ARCHITECTURE.md) — control/data planes, module boundaries and Super-agent design.
+- [Roadmap](docs/ROADMAP.md) — version milestones and acceptance gates.
+- [Router API v0.3](docs/API.md) — registry, capability routing and DAG validation.
+- [Coding Agent brief](docs/AGENT_TASK.md) — implementation prompt for further milestones.
+
+0.3 adds periodic Agent Card discovery, approved capability tags, independent node concurrency and overlap-safe assignment. Use POST /agents/probe and GET /agents/status before real dispatch. The /plans/validate endpoint is only an experimental DAG validator; it never runs a plan. Real model A2A calls and the Linux Nexus Docker build remain open verification gates.

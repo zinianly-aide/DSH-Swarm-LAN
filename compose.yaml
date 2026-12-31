@@ -1,7 +1,7 @@
 name: dsh-swarm-poc
 services:
   router:
-    image: dsh-swarm-lan:0.2.0
+    image: dsh-swarm-lan:0.3.0
     build:
       context: .
       args:
@@ -22,7 +22,7 @@ services:
       - mock-dev
       - mock-review
   mock-dev:
-    image: dsh-swarm-lan:0.2.0
+    image: dsh-swarm-lan:0.3.0
     command: ["node","src/mock.mjs"]
     environment:
       AGENT_NAME: developer
@@ -30,7 +30,7 @@ services:
       PORT: 8791
     networks: [poc]
   mock-review:
-    image: dsh-swarm-lan:0.2.0
+    image: dsh-swarm-lan:0.3.0
     command: ["node","src/mock.mjs"]
     environment:
       AGENT_NAME: reviewer

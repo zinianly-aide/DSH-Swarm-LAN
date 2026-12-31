@@ -2,11 +2,23 @@
   {
     "id": "dev",
     "endpoint": "http://dsh-dev:3080/a2a/REPLACE_WITH_DEV_ID",
+    "cardUrl": "http://dsh-dev:3080/a2a/REPLACE_WITH_DEV_ID/agent-card.json",
+    "capabilities": [
+      "architecture",
+      "coding"
+    ],
+    "maxConcurrency": 1,
     "tokenEnv": "DEV_TOKEN"
   },
   {
     "id": "review",
     "endpoint": "http://dsh-review:3080/a2a/REPLACE_WITH_REVIEW_ID",
+    "cardUrl": "http://dsh-review:3080/a2a/REPLACE_WITH_REVIEW_ID/agent-card.json",
+    "capabilities": [
+      "review",
+      "testing"
+    ],
+    "maxConcurrency": 1,
     "tokenEnv": "REVIEW_TOKEN"
   }
 ]
